@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialHub - Социальная сеть</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигационная панель -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-users"></i>
+                <span>SocialHub</span>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-page="home">
+                    <i class="fas fa-home"></i> Лента
+                </a>
+                <a href="#public" class="nav-link" data-page="public">
+                    <i class="fas fa-globe"></i> Публичное
+                </a>
+                <a href="#create" class="nav-link" data-page="create">
+                    <i class="fas fa-edit"></i> Создать пост
+                </a>
+                <a href="#subscriptions" class="nav-link" data-page="subscriptions">
+                    <i class="fas fa-user-friends"></i> Подписки
+                </a>
+                <a href="#profile" class="nav-link" data-page="profile">
+                    <i class="fas fa-user"></i> Профиль
+                </a>
+                <a href="#login" class="nav-link" id="authLink" data-page="login">
+                    <i class="fas fa-sign-in-alt"></i> Войти
+                </a>
+            </div>
+            
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="usernameDisplay"></span>
+                <button id="logoutBtn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Выйти
+                </button>
+            </div>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="container main-content">
+        <!-- Секция входа/регистрации -->
+        <section id="loginSection" class="page-section active">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="loginTab">Вход</button>
+                    <button class="auth-tab" id="registerTab">Регистрация</button>
+                </div>
+                
+                <div class="auth-form active" id="loginForm">
+                    <h2>Вход в SocialHub</h2>
+                    <div class="form-group">
+                        <label for="loginUsername">Имя пользователя</label>
+                        <input type="text" id="loginUsername" placeholder="Введите имя пользователя">
+                        <div class="error-message" id="loginUsernameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" placeholder="Введите пароль">
+                        <div class="error-message" id="loginPasswordError"></div>
+                    </div>
+                    <button class="btn-primary" id="loginBtn">Войти</button>
+                    <div class="auth-message" id="loginMessage"></div>
+                </div>
+                
+                <div class="auth-form" id="registerForm">
+                    <h2>Регистрация в SocialHub</h2>
+                    <div class="form-group">
+                        <label for="registerUsername">Имя пользователя</label>
+                        <input type="text" id="registerUsername" placeholder="Введите имя пользователя">
+                        <div class="error-message" id="registerUsernameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Пароль</label>
+                        <input type="password" id="registerPassword" placeholder="Введите пароль (минимум 6 символов)">
+                        <div class="error-message" id="registerPasswordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Подтверждение пароля</label>
+                        <input type="password" id="registerConfirmPassword" placeholder="Повторите пароль">
+                        <div class="error-message" id="registerConfirmPasswordError"></div>
+                    </div>
+                    <button class="btn-primary" id="registerBtn">Зарегистрироваться</button>
+                    <div class="auth-message" id="registerMessage"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция главной ленты (по подпискам) -->
+        <section id="homeSection" class="page-section">
+            <div class="page-header">
+                <h1><i class="fas fa-home"></i> Моя лента</h1>
+                <p>Посты пользователей, на которых вы подписаны</p>
+            </div>
+            
+            <div class="filters">
+                <div class="filter-tags" id="filterTags">
+                    <span class="filter-label">Фильтр по тегам:</span>
+                    <button class="tag-filter active" data-tag="all">Все</button>
+                    <!-- Теги будут загружаться динамически -->
+                </div>
+                <div class="sort-options">
+                    <span class="filter-label">Сортировка:</span>
+                    <select id="sortPosts">
+                        <option value="newest">Сначала новые</option>
+                        <option value="oldest">Сначала старые</option>
+                        <option value="popular">Сначала популярные</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="posts-container" id="homePosts">
+                <!-- Посты будут загружаться динамически -->
+                <div class="empty-state">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>Лента пуста</h3>
+                    <p>Подпишитесь на пользователей, чтобы видеть их посты здесь</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция публичных постов -->
+        <section id="publicSection" class="page-section">
+            <div class="page-header">
+                <h1><i class="fas fa-globe"></i> Публичные посты</h1>
+                <p>Все публичные посты всех пользователей</p>
+            </div>
+            
+            <div class="filters">
+                <div class="filter-tags" id="publicFilterTags">
+                    <span class="filter-label">Фильтр по тегам:</span>
+                    <button class="tag-filter active" data-tag="all">Все</button>
+                    <!-- Теги будут загружаться динамически -->
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchPublicPosts" placeholder="Поиск по содержанию...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            
+            <div class="posts-container" id="publicPosts">
+                <!-- Публичные посты будут загружаться динамически -->
+            </div>
+        </section>
+
+        <!-- Секция создания поста -->
+        <section id="createSection" class="page-section">
+            <div class="page-header">
+                <h1><i class="fas fa-edit"></i> Создать новый пост</h1>
+                <p>Поделитесь своими мыслями с сообществом</p>
+            </div>
+            
+            <div class="create-post-form">
+                <div class="form-group">
+                    <label for="postContent">Содержание поста</label>
+                    <textarea id="postContent" rows="6" placeholder="О чем вы думаете?"></textarea>
+                    <div class="error-message" id="postContentError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="postTags">Теги (через запятую)</label>
+                    <input type="text" id="postTags" placeholder="например: программирование, новости, искусство">
+                    <div class="tags-preview" id="tagsPreview"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Настройки видимости:</label>
+                    <div class="visibility-options">
+                        <label class="radio-option">
+                            <input type="radio" name="visibility" value="public" checked>
+                            <span class="radio-label">
+                                <i class="fas fa-globe"></i> Публичный (видят все)
+                            </span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="visibility" value="private">
+                            <span class="radio-label">
+                                <i class="fas fa-lock"></i> Приватный (только для подписчиков)
+                            </span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="visibility" value="hidden">
+                            <span class="radio-label">
+                                <i class="fas fa-eye-slash"></i> Скрытый (только по запросу)
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn-primary" id="publishPostBtn">
+                        <i class="fas fa-paper-plane"></i> Опубликовать
+                    </button>
+                    <button class="btn-secondary" id="previewPostBtn">
+                        <i class="fas fa-eye"></i> Предпросмотр
+                    </button>
+                </div>
+                
+                <div class="post-preview" id="postPreview">
+                    <h3>Предпросмотр поста:</h3>
+                    <div class="post" id="previewPostContent">
+                        <!-- Здесь будет предпросмотр поста -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция подписок -->
+        <section id="subscriptionsSection" class="page-section">
+            <div class="page-header">
+                <h1><i class="fas fa-user-friends"></i> Мои подписки</h1>
+                <p>Управление подписками на других пользователей</p>
+            </div>
+            
+            <div class="subscriptions-container">
+                <div class="find-users">
+                    <h3>Найти пользователей</h3>
+                    <div class="search-box">
+                        <input type="text" id="searchUsers" placeholder="Поиск по имени пользователя...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="users-list" id="usersList">
+                        <!-- Список пользователей будет загружаться динамически -->
+                    </div>
+                </div>
+                
+                <div class="my-subscriptions">
+                    <h3>Мои подписки <span class="badge" id="subscriptionsCount">0</span></h3>
+                    <div class="subscriptions-list" id="subscriptionsList">
+                        <!-- Список подписок будет загружаться динамически -->
+                        <div class="empty-state">
+                            <i class="fas fa-user-plus"></i>
+                            <p>Вы еще ни на кого не подписаны</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция профиля -->
+        <section id="profileSection" class="page-section">
+            <div class="page-header">
+                <h1><i class="fas fa-user"></i> Мой профиль</h1>
+                <p>Управление вашими постами и настройками</p>
+            </div>
+            
+            <div class="profile-container">
+                <div class="profile-info">
+                    <div class="profile-header">
+                        <div class="avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h2 id="profileUsername"></h2>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="stat-number" id="postsCount">0</span>
+                                    <span class="stat-label">Постов</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number" id="subscriptionsCountProfile">0</span>
+                                    <span class="stat-label">Подписок</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number" id="followersCount">0</span>
+                                    <span class="stat-label">Подписчиков</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-posts">
+                    <h3>Мои посты</h3>
+                    <div class="profile-posts-filters">
+                        <button class="filter-btn active" data-filter="all">Все посты</button>
+                        <button class="filter-btn" data-filter="public">Публичные</button>
+                        <button class="filter-btn" data-filter="private">Приватные</button>
+                        <button class="filter-btn" data-filter="hidden">Скрытые</button>
+                    </div>
+                    
+                    <div class="posts-container" id="profilePosts">
+                        <!-- Посты пользователя будут загружаться динамически -->
+                        <div class="empty-state">
+                            <i class="fas fa-pen"></i>
+                            <p>У вас еще нет постов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно для комментариев -->
+    <div class="modal" id="commentsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Комментарии</h3>
+                <button class="close-modal" id="closeCommentsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="comments-list" id="commentsList">
+                    <!-- Комментарии будут загружаться динамически -->
+                </div>
+                <div class="add-comment">
+                    <textarea id="newComment" placeholder="Добавить комментарий..." rows="3"></textarea>
+                    <button class="btn-primary" id="addCommentBtn">Отправить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для скрытых постов -->
+    <div class="modal" id="hiddenPostModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Скрытый пост</h3>
+                <button class="close-modal" id="closeHiddenPostModal">&times;</button>
+            </div>
+            <div class="modal-body" id="hiddenPostContent">
+                <!-- Содержимое скрытого поста будет загружаться динамически -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>SocialHub &copy; 2023 - Платформа для общения и обмена мыслями</p>
+            <p>Все данные хранятся в вашем браузере (localStorage)</p>
+        </div>
+    </footer>
+
+    <!-- Подключаем скрипты -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
